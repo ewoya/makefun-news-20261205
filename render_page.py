@@ -404,7 +404,7 @@ STORIES = [
 
 LEAD = ("UKRAINE", "WAR", "OVERNIGHT",
         "KYIV BOMBED ON A THIRD NIGHT",
-        "Ballistic missiles hit four districts; one killed, twelve hurt, and Germany rushes more air defence",
+        "Four districts hit by ballistic missiles; one killed, twelve hurt; Germany sends more air defence",
         RED, p_kyiv)
 
 # ------------------------------------------------------------------- masthead
@@ -420,12 +420,16 @@ pen.line([P(28, 164), P(SIDE - 28, 164)], fill=EDGE, width=int(2 * SS))
 # ---------------------------------------------------------------------- grid
 M, GAP = 28, 10
 GW = SIDE - 2 * M
-TOP, BOT = 178, 966
+TOP, BOT = 172, 966
 cw = (GW - 2 * GAP) / 3
-ROWH = [232, 176, 176, 176]
+ROWH = [190, 160, 160, 160]
 ROWY = [TOP]
 for i in range(3):
     ROWY.append(ROWY[-1] + ROWH[i] + GAP)
+
+
+def x1_of(c):
+    return M + c * (cw + GAP) + cw
 
 
 def tile(x0, y0, x1, y1, story):
@@ -478,6 +482,35 @@ for i, story in enumerate(STORIES[1:]):
     x0 = M + c * (cw + GAP)
     y0 = ROWY[r + 1]
     tile(x0, y0, x0 + cw, y0 + ROWH[r + 1], story)
+
+# -------------------------------------------------------------------- briefs
+BRIEFS = [
+    ("RUSSIA", "Summons UK and French envoys over a fake call transcript", CYAN),
+    ("UNITED NATIONS", "Marks the day against unilateral sanctions", CYAN),
+    ("JAPAN", "Plans to revise its three security documents this year", AMBER),
+    ("PHILIPPINES", "Vice-president denies the impeachment charges against her", CYAN),
+    ("CAMBODIA", "To spend $300m on arms amid tension with Thailand", AMBER),
+    ("VENEZUELA", "Gonz\u00e1lez comes home after 27 months in exile", GREEN),
+    ("BOLIVIA", "Inflation near 20%; Fitch warns of a default risk", AMBER),
+    ("BRAZIL", "Stolen Matisse works recovered near S\u00e3o Paulo", GREEN),
+    ("CABO VERDE", "Could elect its first woman president", GREEN),
+]
+
+by = 882
+pen.line([P(28, by - 6), P(SIDE - 28, by - 6)], fill=EDGE, width=int(2 * SS))
+text(30, by + 1, "ALSO ON 5 DECEMBER", "bold", 10.5, MUTED, track=1.6)
+for i, (region, line, acc) in enumerate(BRIEFS):
+    r, c = divmod(i, 3)
+    x0 = M + c * (cw + GAP)
+    ty = by + 18 + r * 22
+    text(x0, ty, region, "bold", 9.5, acc, track=0.5)
+    wtag = measure(region, "bold", 9.5) + len(region) * 0.5 + 7
+    px = 10.5
+    while px > 8.5 and measure(line, "bold", px) > x1_of(c) - x0 - wtag:
+        px -= 0.25
+    if measure(line, "bold", px) > x1_of(c) - x0 - wtag:
+        print(f"BRIEF TOO LONG: {region} at {px:.2f}px")
+    text(x0 + wtag, ty, line, "bold", px, MUTED)
 
 # -------------------------------------------------------------------- footer
 pen.line([P(28, 974), P(SIDE - 28, 974)], fill=EDGE, width=int(2 * SS))
