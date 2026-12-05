@@ -378,6 +378,42 @@ def p_india(x0, y0, x1, y1, acc):
         pen.ellipse(box(bx + w * k, by, bx + w * (k + 0.045), by + h * 0.05), fill="#0b1120")
 
 
+def rot_rect(cx, cy, w, h, deg):
+    a = math.radians(deg)
+    pts = []
+    for dx, dy in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)):
+        pts.append((cx + dx * math.cos(a) - dy * math.sin(a),
+                    cy + dx * math.sin(a) + dy * math.cos(a)))
+    return [P(x, y) for x, y in pts]
+
+
+def p_bitcoin(x0, y0, x1, y1, acc):
+    """A coin going under the line it used to hold."""
+    w, h = x1 - x0, y1 - y0
+    cx, cy, r = x0 + w * 0.24, y0 + h * 0.38, w * 0.13
+    pen.ellipse(box(cx - r, cy - r, cx + r, cy + r), outline=acc, width=int(3 * SS))
+    text(cx, cy + 1, "B", "bold", r * 1.15, acc, anchor="mm")
+    pts = [(0.06, 0.34), (0.22, 0.30), (0.38, 0.52), (0.52, 0.46), (0.66, 0.72), (0.82, 0.66), (0.94, 0.86)]
+    path = [(x0 + w * px, y0 + h * py) for px, py in pts]
+    pen.line([P(px, py) for px, py in path], fill=acc, width=int(4 * SS), joint="curve")
+    for px, py in path:
+        pen.ellipse(box(px - 3.2, py - 3.2, px + 3.2, py + 3.2), fill=acc)
+
+
+def p_gavel(x0, y0, x1, y1, acc):
+    """Prison bars: five uprights behind two crossbars."""
+    w, h = x1 - x0, y1 - y0
+    left, right = x0 + w * 0.22, x0 + w * 0.78
+    top, base = y0 + h * 0.12, y1 - h * 0.10
+    for k in range(5):
+        bx = left + (right - left) * k / 4.0
+        pen.rectangle(box(bx - w * 0.022, top, bx + w * 0.022, base), fill=acc)
+    for k in (0.22, 0.72):
+        yy = top + (base - top) * k
+        pen.rectangle(box(left - w * 0.03, yy - h * 0.035, right + w * 0.03, yy + h * 0.035),
+                      fill="#4a5878")
+
+
 def p_oecd(x0, y0, x1, y1, acc):
     """A bar chart stepping up, with the globe behind it."""
     w, h = x1 - x0, y1 - y0
@@ -393,18 +429,18 @@ STORIES = [
     ("MIDDLE EAST", "CONFLICT", "OVERNIGHT", ["BLASTS HEARD", "IN RIYADH"], RED, p_riyadh),
     ("MIDDLE EAST", "ENERGY", "OVERNIGHT", ["TANKER BLAST;", "163 SHIPS", "TURNED BACK"], AMBER, p_hormuz),
     ("RUSSIA", "SAFETY", "SAT AM", ["NUCLEAR CENTRE", "FIRE KILLS 5"], AMBER, p_nuclear),
-    ("UNITED STATES", "MARKETS", "FRI CLOSE", ["AI STOCKS SLIDE:", "NASDAQ \u22122.4%"], CYAN, p_selloff),
+    ("UNITED STATES", "MARKETS", "FRI 18:35Z", ["BITCOIN BREAKS", "$50,000"], RED, p_bitcoin),
     ("UNITED STATES", "ECONOMY", "FRI 13:30Z", ["PAYROLLS FALL", "BY 6,000"], CYAN, p_jobs),
     ("OECD", "ECONOMY", "SAT AM", ["2026 GROWTH", "FORECAST: 3.2%"], GREEN, p_oecd),
     ("PACIFIC", "CLIMATE", "SAT AM", ["STRONGEST", "EL NI\u00d1O", "ON RECORD"], AMBER, p_elnino),
     ("AUSTRALIA", "HEAT", "SAT AM", ["SYDNEY PAST", "41.7\u00b0C"], AMBER, p_heat),
     ("EAST AFRICA", "DISASTER", "THIS WEEK", ["LANDSLIDES KILL", "40 AND COUNTING"], RED, p_landslide),
-    ("INDIA", "SECURITY", "SAT AM", ["ROADSIDE BOMB", "HURTS 11 OFFICERS"], RED, p_india),
+    ("UNITED STATES", "COURTS", "FRI PM", ["BOLTON JAILED", "SIX MONTHS"], CYAN, p_gavel),
 ]
 
 LEAD = ("UKRAINE", "WAR", "OVERNIGHT",
         "KYIV BOMBED ON A THIRD NIGHT",
-        "Four districts hit by ballistic missiles; one killed, twelve hurt; Germany sends more air defence",
+        "Four districts hit by ballistic missiles; one killed, twelve hurt",
         RED, p_kyiv)
 
 # ------------------------------------------------------------------- masthead
@@ -493,7 +529,7 @@ BRIEFS = [
     ("VENEZUELA", "Gonz\u00e1lez comes home after 27 months in exile", GREEN),
     ("BOLIVIA", "Inflation near 20%; Fitch warns of a default risk", AMBER),
     ("BRAZIL", "Stolen Matisse works recovered near S\u00e3o Paulo", GREEN),
-    ("CABO VERDE", "Could elect its first woman president", GREEN),
+    ("INDIA", "Bus and truck collide in the north: nine dead", RED),
 ]
 
 by = 882

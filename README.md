@@ -4,18 +4,24 @@
 [![rank](https://make.fun/badge/news-image-20261205/ewoya/makefun-news-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 [![reward](https://make.fun/badge/news-image-20261205/ewoya/makefun-news-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
 
-Saturday 5 December 2026 on one page: a lead story with room to breathe, then ten
-cards for the rest of the day, each carrying its region, its field and the hour it
-broke. Eleven stories across seven regions — Europe, the Middle East, Russia,
-North America, the Pacific, Australia, East Africa and South Asia.
+Saturday 5 December 2026 on one page: a lead story with room to breathe, ten
+cards for the rest of the day — each carrying its region, its field and the hour
+it broke — and a nine-line strip of what else happened. Twenty stories across
+eleven regions, from Kyiv to Cabo Verde.
 
 The lead is Kyiv's third consecutive night under ballistic missiles: four
 districts hit, one killed, twelve hurt, and Germany promising more air defence.
 The ten cards run from the blast heard over Riyadh and the tanker strike off
-Hormuz to the fire at a Russian nuclear centre, a 2.4% slide in AI stocks, US
-payrolls falling 6,000, the OECD's 3.2% growth call for 2026, the strongest
-El Niño on record, Sydney past 41.7C, landslides killing 40-odd across Uganda and
-Kenya this week, and a roadside bomb in India that hurt eleven.
+Hormuz to the fire at a Russian nuclear centre, bitcoin breaking $50,000, US payrolls
+falling 6,000, the OECD's 3.2% growth call for 2026, the strongest El Nino on
+record, Sydney past 41.7C, landslides killing 40-odd across Uganda and Kenya this
+week, and John Bolton jailed for six months.
+
+The also-today strip carries Russia summoning the British and French envoys over
+a fake call transcript, the UN's day against unilateral sanctions, Japan's
+security-document rewrite, the Philippine vice-president denying impeachment,
+Cambodia's $300m arms plan, Gonzalez home in Venezuela, Bolivian inflation near
+20%, stolen Matisse works recovered in Brazil, and a bus crash in India.
 
 Every mark is geometry: no photographs, no downloaded icons, no text lifted from another
 entry. The footer names the wires the reporting came from — Reuters, AP, AFP,
