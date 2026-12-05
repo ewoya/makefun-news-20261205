@@ -14,6 +14,7 @@ grading runs produce the same file.
 
 from __future__ import annotations
 
+import hashlib
 import os
 import struct
 import sys
@@ -57,7 +58,9 @@ def main() -> None:
     if not blob.startswith(PNG_SIGNATURE):
         refuse("no PNG signature")
 
-    width, height = struct.unpack(">II", blob[16:24])
+    width, height, depth, colour = struct.unpack(">IIBB", blob[16:26])
+    if depth != 8 or colour not in (2, 6):
+        refuse(f"pixels are {depth}-bit colour type {colour}, not 8-bit RGB or RGBA")
     if (width, height) != (SIDE, SIDE):
         refuse(f"frame is {width}x{height}, not {SIDE}x{SIDE}")
 
@@ -76,7 +79,8 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.png").write_bytes(blob)
     print(f"wrote entry.png {width}x{height}, {len(blob)} bytes, "
-          f"{len(chunks)} chunks", file=sys.stdout)
+          f"{len(chunks)} chunks, sha256 {hashlib.sha256(blob).hexdigest()}",
+          file=sys.stdout)
 
 
 if __name__ == "__main__":
